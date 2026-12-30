@@ -1,10 +1,18 @@
 # HaptiPlot — Feel Equations Move
 
-An offline Android maths lab for blind and low-vision STEM students. Change an equation by tilting a phone, explore the difference from a target graph through vibration and sound, and discover how mathematical parameters affect its shape.
+**An offline Android maths lab where blind and low-vision STEM students reshape a graph by tilting a phone, then compare it with a target through vibration and sound.**
 
-*Proposed for TechQuest × iQOO 16 Series Sneak Peek, Hyderabad.*
+TechQuest × iQOO 16 Series Sneak Peek, Hyderabad · **Status: concept stage** (no source code, APK or device testing yet)
 
-**Status:** Concept and implementation plan. A working APK, physical iQOO testing and student validation are pending.
+## At a glance
+
+| | |
+|---|---|
+| **Problem** | Embossed graphs cannot easily be changed, so it is hard to experience what each parameter of a quadratic does. |
+| **Idea** | Tilt to change `a`, `h` or `k`; feel how far the curve is from the target; adjust again. |
+| **Users** | Blind and low-vision STEM students, with an Educator View for teachers |
+| **Built on** | Kotlin, Android motion sensors, touch, vibration, audio. No backend or cloud AI. |
+| **MVP** | One quadratic matching activity, planned for a 150-minute build |
 
 ## The problem
 
@@ -20,7 +28,7 @@ HaptiPlot explores a complementary learning activity: change a parameter, feel t
 4. **Solve by Feel:** Check the sampled curve against the target, rather than declaring success at a single matching point.
 5. **Educator View:** Display both curves, current parameters and error regions. Screen Curtain hides the visual graph while keeping interaction active.
 
-### Example: match a quadratic
+## Example: match a quadratic
 
 Current function: `f(x) = a(x − h)² + k`, initially `x²`.
 
@@ -36,7 +44,19 @@ At x = 0, both curves match locally. At x = 2, the current curve is four units a
 
 This is a mathematical comparison task, not a freehand drawing test.
 
-## Technical architecture
+## How HaptiPlot differs
+
+| Existing approach | Established capability |
+|---|---|
+| Raised-line diagrams | Physical tactile exploration |
+| Ghost Touch | Haptic diagram exploration and graph sonification |
+| Tiresia | Audio-haptic figures and function curves |
+| Desmos Audio Trace | Graph sonification and parameter controls |
+| **HaptiPlot (proposed)** | **Tilt-controlled equation changes with target-relative haptic error and a mathematical matching task** |
+
+The proposed contribution is the combined interaction, not the invention of accessible graphing, vibration feedback or sonification. No first-of-its-kind claim is made.
+
+## Architecture
 
 ```mermaid
 flowchart TD
@@ -65,7 +85,7 @@ flowchart TD
 
 All computation is local. The core requires no camera, backend, cloud AI or proprietary iQOO SDK. The diagram represents the proposed implementation, not a deployed system.
 
-### Mathematical and feedback engine
+### Maths and feedback engine
 
 - **Domain:** x in [−1, 3].
 - **Parameter updates:** bounded steps of 0.5; proposed bounds: a from −3 to 3 (excluding zero), h and k from −3 to 3. Tilt dead zone and step timing to be tuned on the test phone.
@@ -75,7 +95,7 @@ All computation is local. The core requires no camera, backend, cloud AI or prop
 
 Pulse timings and audio mappings are proposed design choices, not measured or validated settings.
 
-## Why iQOO / smartphone hardware?
+## Why a smartphone, and why iQOO 16
 
 | Hardware | Implementation role | Public Android interface |
 |---|---|---|
@@ -87,6 +107,10 @@ Pulse timings and audio mappings are proposed design choices, not measured or va
 
 The iQOO 16 is the intended demonstration platform. Its motion sensing, touch input, haptics and audio are directly relevant to the interaction. The implementation does not depend on advertised touch sampling rates, a particular actuator axis, a gaming coprocessor or exclusive APIs. India-variant specifications and actual device behaviour must be confirmed before claiming device-specific performance.
 
+## Accessibility by design
+
+Parameter selection, increase/decrease, previous/next x, speak status, tilt enable/disable, match check and Screen Curtain exit should remain accessible through labelled native controls. Screen Curtain hides the graph, not the physical display or app interaction. TalkBack compatibility must be tested on the actual phone; it is not yet established.
+
 ## Implementation stack
 
 - Native Android, Kotlin, Android Studio; proposed Android 12+ baseline.
@@ -95,11 +119,7 @@ The iQOO 16 is the intended demonstration platform. Its motion sensing, touch in
 - `VibratorManager` / `VibrationEffect`, with `VIBRATE` permission and hardware capability checks.
 - Local audio cues and an installed offline TTS voice; bundled prompts or tones as fallback.
 
-### Accessibility by design
-
-Parameter selection, increase/decrease, previous/next x, speak status, tilt enable/disable, match check and Screen Curtain exit should remain accessible through labelled native controls. Screen Curtain hides the graph, not the physical display or app interaction. TalkBack compatibility must be tested on the actual phone; it is not yet established.
-
-## 150-minute MVP plan
+## Build plan and demo
 
 | Time (minutes) | Deliverable |
 |---|---|
@@ -113,7 +133,7 @@ Parameter selection, increase/decrease, previous/next x, speak status, tilt enab
 
 **MVP:** One predefined quadratic activity, with all core interaction and accessibility features above. The plan assumes a functioning Android development environment and a physical test device. Camera worksheet import, polynomial fitting, trigonometry and calculus are future work, not build-day requirements.
 
-## Planned 60-second guided demonstration
+### 60-second demonstration (planned)
 
 | Time | Action |
 |---|---|
@@ -124,18 +144,6 @@ Parameter selection, increase/decrease, previous/next x, speak status, tilt enab
 | 55 s | Reveal Educator View to show the result. |
 
 This is a guided demonstration target, not a claim about student task-completion time.
-
-## How HaptiPlot differs
-
-| Existing approach | Established capability |
-|---|---|
-| Raised-line diagrams | Physical tactile exploration |
-| Ghost Touch | Haptic diagram exploration and graph sonification |
-| Tiresia | Audio-haptic figures and function curves |
-| Desmos Audio Trace | Graph sonification and parameter controls |
-| **HaptiPlot (proposed)** | **Tilt-controlled equation changes with target-relative haptic error and a mathematical matching task** |
-
-The proposed contribution is the combined interaction, not the invention of accessible graphing, vibration feedback or sonification. No first-of-its-kind claim is made.
 
 ## Validation and intended impact
 
@@ -148,10 +156,6 @@ Before claiming a functional prototype, test:
 - Offline operation in airplane mode on the intended iQOO device.
 
 After the hackathon, pilot one quadratic activity with special educators and blind or low-vision students. Assess task completion, feedback clarity, comfort and understanding of parameter changes. Learning gains and independent usability remain unmeasured. HaptiPlot is intended to complement existing tactile and audio learning tools, not replace them.
-
-## Repository status
-
-This README documents the proposed hackathon MVP. Source code, APK and device-test results are not included at this stage.
 
 ## References
 
